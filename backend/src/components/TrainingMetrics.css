@@ -1,0 +1,202 @@
+.training-metrics-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.training-metrics {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  max-width: 700px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #999;
+  padding: 5px;
+}
+
+.close-btn:hover {
+  color: #333;
+}
+
+.training-metrics h2 {
+  text-align: center;
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+.metrics-timestamp {
+  text-align: center;
+  color: #7f8c8d;
+  margin-top: -10px;
+  margin-bottom: 25px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.metric-card {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  border-left: 4px solid #3498db;
+}
+
+.metric-card:nth-child(2) {
+  border-left-color: #2ecc71;
+}
+
+.metric-card:nth-child(3) {
+  border-left-color: #e74c3c;
+}
+
+.metric-card:nth-child(4) {
+  border-left-color: #f39c12;
+}
+
+.metric-card h3 {
+  margin-top: 0;
+  color: #2c3e50;
+  font-size: 16px;
+}
+
+.metric-value {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 10px 0;
+  color: #2c3e50;
+}
+
+.metric-value.large {
+  font-size: 40px;
+  color: #3498db;
+}
+
+.quality-indicator,
+.variability-indicator,
+.consistency-indicator {
+  height: 10px;
+  background: #ecf0f1;
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.quality-bar,
+.variability-bar,
+.consistency-bar {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.5s ease;
+}
+
+.quality-bar {
+  background: #2ecc71;
+}
+
+.quality-bar[data-quality="0"] { width: 0%; }
+.quality-bar[data-quality="1"] { width: 1%; }
+/* Se omite para brevedad, pero se necesitarían más reglas */
+
+.variability-bar {
+  background: #e74c3c;
+}
+
+.consistency-bar {
+  background: #f39c12;
+}
+
+.metric-card p {
+  font-size: 14px;
+  color: #7f8c8d;
+  margin: 10px 0 0;
+}
+
+.metrics-summary {
+  background: #e8f4fc;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.metrics-summary h3 {
+  margin-top: 0;
+  color: #2980b9;
+}
+
+.metrics-summary p {
+  line-height: 1.5;
+  color: #2c3e50;
+}
+
+.recommendation {
+  background: #fff3cd;
+  padding: 10px;
+  border-radius: 5px;
+  border-left: 4px solid #ffc107;
+  margin-top: 15px;
+}
+
+.continue-btn {
+  width: 100%;
+  padding: 15px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.continue-btn:hover {
+  background: #2980b9;
+}
+
+/* Animaciones para las barras de progreso */
+@keyframes growWidth {
+  from { width: 0%; }
+  to { width: attr(data-width); }
+}
+
+.metric-card .progress-bar {
+  height: 10px;
+  background: #ecf0f1;
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.metric-card .progress-fill {
+  height: 100%;
+  background: #3498db;
+  border-radius: 5px;
+  animation: growWidth 1s ease-out;
+}

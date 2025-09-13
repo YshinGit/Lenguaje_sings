@@ -1,23 +1,17 @@
-import logo from './logo.svg';
+import React from 'react';
+import CameraTrainer from './components/CameraTrainer';
 import './App.css';
 
 function App() {
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+        <h1>Lenguaje SINGS - Entrenamiento</h1>
+        <p>Entrena las vocales A, E, I, O, U en lenguaje de señas</p>
       </header>
+      <main>
+        <CameraTrainer />
+      </main>
     </div>
   );
 }
